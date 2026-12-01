@@ -10,6 +10,7 @@ $(function () {
       { label: "Fall 2026", price: 310 },
       { label: "Winter 2027", price: 310 },
       { label: "Summer 2027", price: 200 },
+      { label: "Academic Year 2027–28", price: 580 },
     ],
   };
 
@@ -27,6 +28,7 @@ $(function () {
     "Fall 2026": ["Fall 2026", "Academic Year 2026–27"],
     "Winter 2027": ["Winter 2027", "Academic Year 2026–27"],
     "Summer 2027": ["Summer 2027"],
+    "Academic Year 2027–28": ["Academic Year 2027–28"],
   };
 
   function selectedTerm() {
