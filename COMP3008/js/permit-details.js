@@ -15,6 +15,14 @@ $(function () {
   };
 
   const $select = $("#pd-term-select");
+
+  $("<option>")
+    .val("")
+    .text("Choose")
+    .prop("disabled", true)
+    .prop("selected", true)
+    .appendTo($select);
+
   permit.terms.forEach(function (term, index) {
     $("<option>").val(index).text(term.label).appendTo($select);
   });
@@ -32,16 +40,36 @@ $(function () {
   };
 
   function selectedTerm() {
-    return permit.terms[Number($select.val())];
+    const index = $select.val();
+
+    if (index === "" || index === null) {
+      return undefined;
+    }
+
+    return permit.terms[Number(index)];
   }
 
   // Shows the chosen term's price on both screens.
   function showTerm() {
     const term = selectedTerm();
+
+    if (!term) {
+      $("#lot-price").text("");
+      $("#pd-term").text("Choose");
+      $("#pd-cost").text("");
+      $("#pd-duplicate").prop("hidden", true).text("");
+
+      $("#pd-reserve").prop("disabled", true);
+      $("#pd-select").prop("disabled", true);
+
+      return;
+    }
+
     const priceText = "$" + term.price + " + HST";
     $("#lot-price").text(priceText);
     $("#pd-term").text(term.label);
     $("#pd-cost").text(priceText);
+    $("#pd-select").prop("disabled", false);
     check();
   }
 
@@ -74,7 +102,14 @@ $(function () {
   }
 
   function check() {
+    const term = selectedTerm();
+    if (!term) {
+      $("#pd-reserve").prop("disabled", true);
+      return;
+    }
+
     const owned = findConflictingRes();
+
     if (owned) {
       $("#pd-duplicate")
         .text(
@@ -88,6 +123,7 @@ $(function () {
     } else {
       $("#pd-duplicate").prop("hidden", true).text("");
     }
+
     $("#pd-reserve").prop("disabled", Boolean(owned));
   }
 
